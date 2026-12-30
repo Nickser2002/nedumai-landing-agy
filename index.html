@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Недумай — ежедневная практика тишины в&nbsp;MAX и&nbsp;Telegram</title>
+    <meta
+      name="description"
+      content="Бесплатное мини-приложение для ежедневной практики тишины в MAX и Telegram. Начни с 7 дней: по 15 минут в удобное время, с простыми заданиями и личными ответами ведущего."
+    />
+    <meta name="theme-color" content="#141A2E" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="preload"
+      href="./fonts/unbounded-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/onest-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- 2.1. Шапка -->
+    <header class="site-header" id="top">
+      <div class="grid-container header-grid">
+        <div class="header-bar">
+          <a href="#top" class="brand-logo">Недумай</a>
+
+          <nav class="desktop-nav" aria-label="Основная навигация">
+            <a href="#how" class="nav-link">Как проходит</a>
+            <a href="#author" class="nav-link">О&nbsp;ведущем</a>
+            <a href="#faq" class="nav-link">Вопросы</a>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://max.ru/id4345235794_1_bot?startapp=start"
+              class="btn btn-glass-header desktop-only"
+            >Открыть в&nbsp;MAX</a>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-label="Открыть меню"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="menu-line-top" d="M4 8H20" />
+                <path class="menu-line-bottom" d="M4 16H20" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
+          <a href="#how" class="mobile-nav-link">Как проходит</a>
+          <a href="#author" class="mobile-nav-link">О&nbsp;ведущем</a>
+          <a href="#faq" class="mobile-nav-link">Вопросы</a>
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            class="btn btn-primary mobile-nav-cta"
+          >Открыть в&nbsp;MAX</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2.2. Первый экран -->
+      <section class="hero-section">
+        <div class="hero-ambient" aria-hidden="true">
+          <div class="ambient-orb ambient-orb-warm"></div>
+          <div class="ambient-orb ambient-orb-cool"></div>
+          <div class="ambient-orb ambient-orb-rose"></div>
+        </div>
+
+        <div class="grid-container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow-dark">В&nbsp;MAX и&nbsp;Telegram</p>
+            <h1 class="hero-title">Твоя голова не&nbsp;должна работать 24/7</h1>
+            <div class="hero-lead">
+              <p>Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой.</p>
+              <p>Начни с&nbsp;7 дней: по&nbsp;15 минут в&nbsp;удобное время, с&nbsp;простыми заданиями и&nbsp;личными ответами ведущего.</p>
+            </div>
+            <div class="hero-cta-group">
+              <a
+                href="https://max.ru/id4345235794_1_bot?startapp=start"
+                class="btn btn-primary"
+              >Попробовать бесплатно*</a>
+              <span class="cta-subnote">в&nbsp;MAX</span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-scene-art">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./images/hero-meditation-1x.avif 1x, ./images/hero-meditation-2x.avif 2x"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./images/hero-meditation-1x.webp 1x, ./images/hero-meditation-2x.webp 2x"
+                />
+                <img
+                  src="./images/hero-meditation-1x.webp"
+                  width="640"
+                  height="480"
+                  alt="Утренняя практика медитации в тишине у окна перед рассветом"
+                  class="hero-illustration"
+                  fetchpriority="high"
+                />
+              </picture>
+              <p class="character-speech">
+                Привет! Это ежедневная медитация в&nbsp;тишине — от&nbsp;15 минут без&nbsp;музыки и&nbsp;костылей.
+              </p>
+            </div>
+
+            <div class="hero-phones" data-parallax-stage>
+              <!-- Задний экран в глубине: Таймер -->
+              <div class="app-phone app-phone-back app-phone-dark" data-parallax="-12" aria-label="Экран таймера практики">
+                <div class="app-statusbar">
+                  <span>9:45</span>
+                  <span class="app-brand">Не&nbsp;думай</span>
+                </div>
+                <div class="app-timer-body">
+                  <span class="app-pill-dark">День&nbsp;1 из&nbsp;7</span>
+                  <p class="app-screen-heading-dark">Остановиться</p>
+                  <div class="app-timer-ring">
+                    <p class="app-timer-readout">07:32, цель 15 мин</p>
+                  </div>
+                  <span class="app-ghost-btn-dark">Завершить раньше</span>
+                </div>
+              </div>
+
+              <!-- Передний крупный экран: День 1 -->
+              <div class="app-phone app-phone-front app-phone-light" data-parallax="10" aria-label="Экран первого дня практики">
+                <div class="app-statusbar">
+                  <span>9:45</span>
+                  <span class="app-brand">Не&nbsp;думай</span>
+                </div>
+                <div class="app-body">
+                  <span class="app-pill">День&nbsp;1 из&nbsp;7</span>
+                  <p class="app-screen-heading">Остановиться</p>
+                  <p class="app-desc">Учимся замечать шум в&nbsp;голове и&nbsp;оставаться в&nbsp;неподвижности.</p>
+                  <span class="app-inline-link">Полная инструкция к&nbsp;практике</span>
+
+                  <div class="app-duration-panel">
+                    <div class="app-big-metric">
+                      <span class="app-big-number">15</span>
+                      <span class="app-unit">мин</span>
+                    </div>
+                    <span class="app-toggle-row">Включить таймер</span>
+                    <div class="app-chips">
+                      <span class="app-chip app-chip-active">15 мин</span>
+                      <span class="app-chip">25 мин</span>
+                      <span class="app-chip">Своё</span>
+                    </div>
+                  </div>
+
+                  <span class="app-action-btn">Начать практику</span>
+                </div>
+                <div class="app-tabbar">
+                  <span class="app-tab app-tab-active">Практика</span>
+                  <span class="app-tab">Прогресс</span>
+                  <span class="app-tab">Рейтинг</span>
+                  <span class="app-tab">Библиотека</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bottom-meta">
+            <div class="hero-stat">
+              <p class="stat-number">12 000+</p>
+              <p class="stat-caption">
+                минут в&nbsp;тишине<span class="stat-caption-tail"> провели участники</span>
+              </p>
+            </div>
+            <p class="hero-footnote">
+              * Проект существует на&nbsp;средства основателя и&nbsp;добровольную поддержку участников. Платных продуктов и&nbsp;услуг нет.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.3. Что из этого про тебя? -->
+      <section class="section-sand reveal-section" id="familiar">
+        <div class="grid-container">
+          <div class="familiar-header">
+            <h2 class="section-title-light">Что из&nbsp;этого про&nbsp;тебя?</h2>
+          </div>
+
+          <ul class="familiar-grid">
+            <li class="familiar-card">
+              <span class="familiar-num">01</span>
+              <p class="familiar-text">Просыпаешься, а&nbsp;мысли уже бегут</p>
+            </li>
+            <li class="familiar-card">
+              <span class="familiar-num">02</span>
+              <p class="familiar-text">Весь день в&nbsp;делах и&nbsp;телефоне, а&nbsp;к&nbsp;вечеру голова гудит так, что не&nbsp;получается выдохнуть.</p>
+            </li>
+            <li class="familiar-card">
+              <span class="familiar-num">03</span>
+              <p class="familiar-text">Тянешься к&nbsp;телефону в&nbsp;любую свободную минуту</p>
+            </li>
+            <li class="familiar-card">
+              <span class="familiar-num">04</span>
+              <p class="familiar-text">Вечером хочется сбежать от&nbsp;всех из-за усталости</p>
+            </li>
+            <li class="familiar-card">
+              <span class="familiar-num">05</span>
+              <p class="familiar-text">Ложишься спать, а&nbsp;мысли в&nbsp;голове крутятся ещё час</p>
+            </li>
+            <li class="familiar-card">
+              <span class="familiar-num">06</span>
+              <p class="familiar-text">Пробовал медитировать, но&nbsp;так и&nbsp;не&nbsp;пришел к&nbsp;регулярности</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2.4. Тишине можно научиться -->
+      <section class="section-mist reveal-section" id="how">
+        <div class="grid-container">
+          <div class="how-intro-title">
+            <h2 class="section-title-light">Тишине можно научиться</h2>
+          </div>
+          <div class="how-intro-copy">
+            <p>Медитация — тренировка ума: ты учишься осознавать мысли и&nbsp;не&nbsp;вовлекаться в&nbsp;них.</p>
+            <p>Как в&nbsp;спортзале, навык развивается с&nbsp;регулярными занятиями. А&nbsp;с&nbsp;понятной программой и&nbsp;поддержкой тренера проще продолжать.</p>
+            <p>В&nbsp;«Недумай» есть задания и&nbsp;личная обратная связь.</p>
+          </div>
+
+          <div class="how-subheading-wrap">
+            <h3 class="subsection-heading">Как проходит практика:</h3>
+          </div>
+
+          <div class="steps-list">
+            <!-- Шаг 1 -->
+            <article class="step-row">
+              <div class="step-copy">
+                <h3 class="step-title">Скрин 1. Открываешь 1 день</h3>
+                <p class="step-text">Короткое задание прямо в&nbsp;мессенджере.</p>
+              </div>
+              <div class="step-visual">
+                <div class="app-phone app-phone-light">
+                  <div class="app-statusbar">
+                    <span>9:45</span>
+                    <span class="app-brand">Не&nbsp;думай</span>
+                  </div>
+                  <div class="app-body">
+                    <span class="app-pill">День&nbsp;1 из&nbsp;7</span>
+                    <p class="app-screen-heading">Остановиться</p>
+                    <p class="app-desc">Учимся замечать шум в&nbsp;голове и&nbsp;оставаться в&nbsp;неподвижности.</p>
+                    <span class="app-inline-link">Полная инструкция к&nbsp;практике</span>
+                    <div class="app-duration-panel">
+                      <div class="app-big-metric">
+                        <span class="app-big-number">15</span>
+                        <span class="app-unit">мин</span>
+                      </div>
+                      <span class="app-toggle-row">Включить таймер</span>
+                      <div class="app-chips">
+                        <span class="app-chip app-chip-active">15 мин</span>
+                        <span class="app-chip">25 мин</span>
+                        <span class="app-chip">Своё</span>
+                      </div>
+                    </div>
+                    <span class="app-action-btn">Начать практику</span>
+                  </div>
+                  <div class="app-tabbar">
+                    <span class="app-tab app-tab-active">Практика</span>
+                    <span class="app-tab">Прогресс</span>
+                    <span class="app-tab">Рейтинг</span>
+                    <span class="app-tab">Библиотека</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Шаг 2 -->
+            <article class="step-row step-row-reverse">
+              <div class="step-copy">
+                <h3 class="step-title">Скрин 2. Практикуешь 15 минут</h3>
+                <p class="step-text">Садишься удобно, включаешь таймер и&nbsp;записываешь практику на&nbsp;таймлапс.</p>
+              </div>
+              <div class="step-visual">
+                <div class="app-phone app-phone-dark">
+                  <div class="app-statusbar">
+                    <span>9:45</span>
+                    <span class="app-brand">Не&nbsp;думай</span>
+                  </div>
+                  <div class="app-timer-body">
+                    <span class="app-pill-dark">День&nbsp;1 из&nbsp;7</span>
+                    <p class="app-screen-heading-dark">Остановиться</p>
+                    <div class="app-timer-ring">
+                      <p class="app-timer-readout">07:32, цель 15 мин</p>
+                    </div>
+                    <span class="app-ghost-btn-dark">Завершить раньше</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Шаг 3 -->
+            <article class="step-row">
+              <div class="step-copy">
+                <h3 class="step-title">Скрин 3. Делишься, как прошло</h3>
+                <p class="step-text">Прикрепляешь видео и&nbsp;несколько строк: что заметил, что было трудно, какие появились вопросы.</p>
+              </div>
+              <div class="step-visual">
+                <div class="app-phone app-phone-light">
+                  <div class="app-statusbar">
+                    <span>9:45</span>
+                    <span class="app-brand">Не&nbsp;думай</span>
+                  </div>
+                  <div class="app-body">
+                    <p class="app-screen-heading">Отчёт о&nbsp;практике</p>
+                    <div class="app-duration-panel">
+                      <div class="app-big-metric">
+                        <span class="app-big-number">15</span>
+                        <span class="app-unit">мин</span>
+                        <span class="app-meta-inline">по&nbsp;таймеру</span>
+                      </div>
+                      <p class="app-meta-line">Остановиться, день 1</p>
+                    </div>
+
+                    <div class="app-field-block">
+                      <span class="app-field-label">Таймлапс</span>
+                      <div class="app-video-attached">
+                        <div class="app-video-info">
+                          <span class="app-video-status">Таймлапс прикреплён</span>
+                          <span class="app-video-size">0:42, 38 МБ</span>
+                        </div>
+                        <span class="app-inline-link">Заменить видео</span>
+                      </div>
+                    </div>
+
+                    <div class="app-field-block">
+                      <span class="app-field-label">Как прошла практика?</span>
+                      <p class="app-textarea-mock">После практики стало спокойнее. Плечи всё ещё напряжены — как их расслабить?</p>
+                    </div>
+
+                    <span class="app-action-btn">Отправить отчёт</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Шаг 4 -->
+            <article class="step-row step-row-reverse">
+              <div class="step-copy">
+                <h3 class="step-title">Скрин 4. Получаешь личный ответ</h3>
+                <p class="step-text">Ведущий смотрит отчёт и&nbsp;направляет практику.</p>
+              </div>
+              <div class="step-visual step-visual-dual">
+                <div class="app-phone app-phone-light">
+                  <div class="app-statusbar">
+                    <span>9:45</span>
+                    <span class="app-brand">Не&nbsp;думай</span>
+                  </div>
+                  <div class="app-body">
+                    <div class="app-row-between">
+                      <p class="app-screen-heading">Статистика</p>
+                      <span class="app-pill">День&nbsp;4 из&nbsp;7</span>
+                    </div>
+
+                    <div class="app-duration-panel">
+                      <span class="app-field-label">Без&nbsp;пропусков</span>
+                      <div class="app-big-metric">
+                        <span class="app-big-number">4</span>
+                        <span class="app-unit">дня без&nbsp;пропуска</span>
+                      </div>
+                      <p class="app-meta-line">Лучший результат в&nbsp;потоке — 4 дня</p>
+                      <div class="app-days-track">
+                        <span class="app-day-dot app-day-done">1</span>
+                        <span class="app-day-dot app-day-done">2</span>
+                        <span class="app-day-dot app-day-done">3</span>
+                        <span class="app-day-dot app-day-done">4</span>
+                        <span class="app-day-dot">5</span>
+                        <span class="app-day-dot">6</span>
+                        <span class="app-day-dot">7</span>
+                      </div>
+                    </div>
+
+                    <div class="app-field-block">
+                      <div class="app-row-between">
+                        <span class="app-field-label">Минуты по&nbsp;дням</span>
+                        <span class="app-meta-inline">минимум 5 мин</span>
+                      </div>
+                      <div class="app-bars-row">
+                        <span class="app-bar-val">15</span>
+                      </div>
+                    </div>
+
+                    <div class="app-field-block">
+                      <span class="app-field-label">История практики</span>
+                      <ul class="app-history-list">
+                        <li><span>Пятница, 6 ноября</span><span>25 мин</span></li>
+                        <li><span>Четверг, 5 ноября</span><span>15 мин</span></li>
+                        <li><span>Среда, 4 ноября</span><span>12 мин</span></li>
+                        <li><span>Вторник, 3 ноября</span><span>15 мин</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="app-tabbar">
+                    <span class="app-tab">Практика</span>
+                    <span class="app-tab app-tab-active">Прогресс</span>
+                    <span class="app-tab">Рейтинг</span>
+                    <span class="app-tab">Библиотека</span>
+                  </div>
+                </div>
+
+                <!-- Карточка-ответ ведущего на отчёт -->
+                <div class="app-reply-sheet">
+                  <div class="app-row-between">
+                    <span class="app-meta-inline">Пятница, 6 ноября</span>
+                    <span class="app-pill">День 1, Остановиться</span>
+                  </div>
+                  <div class="app-big-metric">
+                    <span class="app-big-number">15</span>
+                    <span class="app-unit">мин по&nbsp;таймеру</span>
+                  </div>
+                  <p class="app-desc">После практики стало спокойнее. Плечи всё ещё напряжены — как их расслабить?</p>
+                  <div class="app-curator-answer">
+                    <span class="app-curator-label">Ответ на&nbsp;отчёт</span>
+                    <p class="app-desc">Опусти плечи на&nbsp;выдохе и&nbsp;задержи внимание на&nbsp;этом ощущении пару вдохов.</p>
+                  </div>
+                  <span class="app-close-chip">Закрыть</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Маршрут -->
+          <div class="route-grid">
+            <div class="route-card">
+              <p class="route-text">Начни с&nbsp;7 дней.</p>
+            </div>
+            <div class="route-card">
+              <p class="route-text">Затем 30 дней – формирование привычки.</p>
+            </div>
+            <div class="route-card">
+              <p class="route-text">Далее в&nbsp;своём ритме закрепляешь привычку.</p>
+            </div>
+          </div>
+
+          <div class="how-actions-block">
+            <div class="dual-buttons">
+              <a
+                href="https://max.ru/id4345235794_1_bot?startapp=start"
+                class="btn btn-primary"
+              >Открыть в&nbsp;MAX</a>
+              <a href="#" class="btn btn-secondary-light">Открыть в&nbsp;Telegram</a>
+            </div>
+            <p class="light-footnote">
+              * Проект существует на&nbsp;средства основателя и&nbsp;добровольную поддержку участников. Платных продуктов и&nbsp;услуг нет.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5. Живая поддержка на твои вопросы -->
+      <section class="section-night-warm reveal-section" id="author">
+        <div class="grid-container">
+          <div class="author-info-col">
+            <h2 class="section-title-dark">Живая поддержка на&nbsp;твои вопросы</h2>
+            <div class="author-bio">
+              <p>Алексей Зорин, автор «Недумай», предприниматель, путешественник, проводник практик осознанности. Практикую медитацию больше 10 лет и&nbsp;каждый день занимаюсь вместе с&nbsp;участниками.</p>
+              <p>Я создал «Недумай», чтобы помогать людям находить время для&nbsp;себя, для&nbsp;внутренней тишины и&nbsp;открыть для&nbsp;себя медитацию. Для&nbsp;меня это способ быть полезным миру и&nbsp;дело, которое мне нравится развивать. Поэтому я лично смотрю отчёты и&nbsp;отвечаю на&nbsp;вопросы.</p>
+            </div>
+
+            <div class="author-card">
+              <div class="author-portrait-placeholder" role="img" aria-label="Портрет Алексея Зорина — нужен контент">
+                <span class="missing-content-badge">[нужен контент]</span>
+              </div>
+              <div class="author-meta">
+                <p class="author-name">Алексей Зорин</p>
+                <p class="author-role">Автор и&nbsp;ведущий «Недумай»</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="author-dialogue-col">
+            <div class="dialogue-stage">
+              <div class="dialogue-message dialogue-participant">
+                <div class="timelapse-pill">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M10 8.5L15.5 12L10 15.5V8.5Z" />
+                  </svg>
+                  <span>Таймлапс практики, 15 мин</span>
+                </div>
+                <p class="dialogue-quote">«К&nbsp;середине практики начала ныть спина и&nbsp;полезли мысли про&nbsp;работу, но&nbsp;досидел до&nbsp;гонга.»</p>
+              </div>
+
+              <div class="dialogue-message dialogue-curator">
+                <span class="dialogue-label-warm">Ответ Алексея Зорина</span>
+                <p class="dialogue-quote">«Посмотрел твой таймлапс: ты чуть заваливаешь корпус вперёд, отсюда напряжение в&nbsp;пояснице. Завтра подложи подушку под&nbsp;таз и&nbsp;отпусти плечи на&nbsp;выдохе — сидеть станет в&nbsp;разы спокойнее.»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.6. Отзывы участников -->
+      <section class="section-mist reveal-section" id="reviews">
+        <div class="grid-container">
+          <div class="reviews-header">
+            <h2 class="section-title-light">Отзывы участников</h2>
+          </div>
+
+          <ul class="reviews-grid">
+            <li class="review-card">
+              <p class="review-text">Леша, спасибо за&nbsp;практику ❤️ Сегодня спал до&nbsp;10 утра, давно так долго не&nbsp;спал. Расслабило вчера мощно ❤️</p>
+              <p class="review-author">Новицкий Сергей</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Ощущение бОльшего объема жизни. Пробовал замедление и&nbsp;раньше. Впечатления качества 👋 👌</p>
+              <p class="review-author">Алексей Юля</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Любопытно. Когда начинаю в&nbsp;практике направлять внимание внутрь,то как будто энергию рекуперирую в&nbsp;себя. Засыпал до&nbsp;начала,после как будто позаряжался. Ляпота)</p>
+              <p class="review-author review-author-missing">[нужен контент]</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Интересно сегодня. По&nbsp;другому. Отскакивал в&nbsp;мысли. Не&nbsp;отвлекался на&nbsp;внешние звуки а&nbsp;именно увлекался вниманием за&nbsp;мыслями. После практики снова чувство объема и&nbsp;острого внимания. До&nbsp;практики был выбор подремать или сделать практику,решил сделать практику. Послевкусие-как поспал👌👍</p>
+              <p class="review-author review-author-missing">[нужен контент]</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Отзыв: был первый опыт в&nbsp;медитации, мне понравилось, что с&nbsp;каждым днём, всё получалось больше и&nbsp;больше, мыслей стало меньше, хаоса нет, голова стала лёгкой. Спасибо, Алексей, вы хороший проводник 👍</p>
+              <p class="review-author">Олеся</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Челлендж - это лучшее, что я делала для&nbsp;себя за&nbsp;последний год. Минус тревожность, плюс глубокий сон и&nbsp;долгожданная пауза в&nbsp;голове. 15 минут в&nbsp;день творят чудеса. Огромное спасибо, Алексей!</p>
+              <p class="review-author review-author-missing">[нужен контент]</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Добрый вечер, замечательная неделя, мне это было очень нужно. Благодарю вас, я ощутила и&nbsp;услышала себя, убрала лишний шум, стабилизировала эмоциональное состояние.</p>
+              <p class="review-author review-author-missing">[нужен контент]</p>
+            </li>
+
+            <li class="review-card">
+              <p class="review-text">Алексей, большое спасибо, за&nbsp;это пространство, за&nbsp;знания. Замедление взяла себе в&nbsp;регулярную практику мне помогает быстро восстановиться и&nbsp;уйти от&nbsp;автоматизма ☘️. Ваши практики выходного дня действенные, волшебные.</p>
+              <p class="review-author review-author-missing">[нужен контент]</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2.7. Частые вопросы -->
+      <section class="section-twilight reveal-section" id="faq">
+        <div class="grid-container">
+          <div class="faq-header">
+            <h2 class="section-title-light">Частые вопросы</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                <span>В&nbsp;какое время проходит челлендж? Сколько времени нужно в&nbsp;день?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Начинаем с&nbsp;7 дней: каждый день тебе открываются инструкции к&nbsp;новой практике. Выдели от&nbsp;15 минут в&nbsp;удобное для&nbsp;тебя время — общего расписания и&nbsp;обязательных созвонов нет.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Инструкции — это запись медитации?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет. Инструкции — это текст и&nbsp;короткое видео, которые ты изучаешь перед занятием. Сама практика проходит в&nbsp;тишине, без&nbsp;голоса в&nbsp;наушниках и&nbsp;визуализаций.</p>
+                <p>Одна из&nbsp;целей челленджа — научиться практиковать самостоятельно и&nbsp;регулярно, без&nbsp;постоянного сопровождения.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Что понадобится? Нужно специальное место?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Тихое место, где тебя некоторое время не&nbsp;будут отвлекать дети, близкие и&nbsp;по&nbsp;возможности домашние животные. Если дома такого уголка нет, подойдёт личный автомобиль.</p>
+                <p>Специальные коврики и&nbsp;свечи не&nbsp;нужны. Отдельное приложение скачивать тоже не&nbsp;придётся — всё работает в&nbsp;MAX и&nbsp;Telegram. Только ты, немного тишины и&nbsp;удобная одежда.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>У&nbsp;меня нет опыта медитации. Мне подойдёт челлендж?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Да, опыт не&nbsp;нужен — начнём с&nbsp;простых инструкций.</p>
+                <p>Главное — готовность практиковать каждый день. Как в&nbsp;физических тренировках, здесь важна регулярность. Только тренируем мы ум: учимся замечать мысли и&nbsp;не&nbsp;увлекаться за&nbsp;каждой из&nbsp;них.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>«Я опытный практик. Мне подойдёт этот челлендж?»</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Главная цель челленджа - регулярная практика, а&nbsp;не&nbsp;глубокое постижение медитации. Если твоя цель углубить практику, лучше выбрать посещение ретрита-випассана.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Обязательно сидеть в&nbsp;позе лотоса?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет! Подойдёт обычный устойчивый стул. Сядь так, чтобы спина оставалась прямой, без&nbsp;лишнего напряжения.</p>
+                <p>Если практикуешь в&nbsp;припаркованном автомобиле, поставь спинку сиденья вертикальнее и&nbsp;найди удобное положение.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Обязательно снимать практику на&nbsp;таймлапс?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Не&nbsp;обязательно, но&nbsp;очень желательно.</p>
+                <p>Во-первых, по&nbsp;записи я могу увидеть, как ты сидишь, и&nbsp;подсказать, на&nbsp;что обратить внимание.</p>
+                <p>А&nbsp;во-второых, съёмка помогает с&nbsp;дисциплиной: телефон занят записью, и&nbsp;меньше соблазна отвлечься. Получается своего рода внешний наблюдатель — дополнительная поддержка твоей практики.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Что будет, если я пропущу один или несколько дней?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>В&nbsp;начале челленджа мы договариваемся: пока практикуешь — ничего не&nbsp;платишь. Если пропускаешь — предлагается сделать добровольный взнос на&nbsp;развитие проекта.</p>
+                <p>Это договорённость с&nbsp;собой: взнос остаётся на&nbsp;твоё усмотрение. После пяти пропусков подряд бот исключает тебя из&nbsp;участия в&nbsp;челлендже.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>А&nbsp;если я решу выйти — нужно платить?</span>
+                <svg class="icon-svg faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19" />
+                  <path d="M5 12H19" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет. За&nbsp;выход никаких взносов нет.</p>
+                <p>Все взносы в&nbsp;челлендже добровольные. Решение поддержать проект и&nbsp;сумма определяются личной этикой и&nbsp;щедростью участников.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.8. Финальный блок -->
+      <section class="section-final reveal-section">
+        <div class="grid-container final-grid">
+          <div class="final-content">
+            <h2 class="final-title">Начни сегодня</h2>
+            <div class="dual-buttons">
+              <a
+                href="https://max.ru/id4345235794_1_bot?startapp=start"
+                class="btn btn-primary"
+              >Открыть в&nbsp;MAX</a>
+              <a href="#" class="btn btn-glass-dark">Открыть в&nbsp;Telegram</a>
+            </div>
+          </div>
+
+          <div class="final-visual">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="./images/dawn-horizon-1x.avif 1x, ./images/dawn-horizon-2x.avif 2x"
+              />
+              <source
+                type="image/webp"
+                srcset="./images/dawn-horizon-1x.webp 1x, ./images/dawn-horizon-2x.webp 2x"
+              />
+              <img
+                src="./images/dawn-horizon-1x.webp"
+                width="720"
+                height="405"
+                loading="lazy"
+                alt="Тихий предрассветный горизонт из окна комнаты"
+                class="final-illustration"
+              />
+            </picture>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2.9. Подвал -->
+    <footer class="site-footer">
+      <div class="grid-container footer-grid">
+        <div class="footer-brand-col">
+          <p class="footer-brand">Недумай</p>
+          <p class="footer-desc">Бесплатное мини-приложение для&nbsp;ежедневной практики тишины в&nbsp;MAX и&nbsp;Telegram</p>
+        </div>
+
+        <div class="footer-links-col">
+          <p class="footer-col-heading">Документы и&nbsp;связь</p>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link">Политика конфиденциальности</a></li>
+            <li><a href="#" class="footer-link">Обработка персональных данных</a></li>
+            <li><a href="#" class="footer-link">Соглашения участников</a></li>
+            <li><a href="#" class="footer-link">Написать по&nbsp;вопросам проекта</a></li>
+            <li><a href="#" class="footer-link">Поддержать проект</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 «Недумай». Автор и&nbsp;ведущий практики — Алексей Зорин.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
